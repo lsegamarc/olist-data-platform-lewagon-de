@@ -221,3 +221,40 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+## extra additions for safety
+
+# Credenciais GCP (NUNCA versionar)
+*.json
+!**/package.json
+credentials/
+keys/
+.env
+.env.*
+!.env.example
+
+# Dados locais (CSVs do Olist ficam fora do Git)
+data/
+*.csv
+*.zip
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+profiles.yml
+
+# Airflow
+airflow/logs/
+airflow/plugins/__pycache__/
+airflow.db
+airflow-webserver.pid
+
+# Docker
+docker-compose.override.yml
+
+# IDE e sistema
+.vscode/
+.idea/
+.DS_Store
