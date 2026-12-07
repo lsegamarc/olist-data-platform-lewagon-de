@@ -1,0 +1,17 @@
+# Dados e exploração
+pandas
+pyarrow
+jupyter
+
+# Google Cloud
+google-cloud-storage
+google-cloud-bigquery
+db-dtypes
+
+# Configuração e obtenção dos dados
+python-dotenv
+kaggle
+
+# Transformação
+dbt-core==1.12.8
+dbt-bigquery==1.12.5
