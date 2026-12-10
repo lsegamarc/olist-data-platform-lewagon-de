@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: olist_raw
+    description: "9 tabelas da raw, cópia dos CSVs, tudo STRING."
+    # sandbox_gustavo -> sandbox_gustavo_raw; oficial (schema olist) -> olist_raw
+    schema: "{{ target.schema }}_raw"
+    tables:
+      - name: orders
+      - name: customers
+      - name: order_items
+      - name: order_payments
+      - name: order_reviews
+      - name: products
+      - name: sellers
+      - name: geolocation
+      - name: product_category_name_translation

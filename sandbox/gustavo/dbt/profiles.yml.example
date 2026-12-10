@@ -1,0 +1,19 @@
+# Copiar o bloco abaixo para ~/.dbt/profiles.yml, fora do repositório.
+# O Lucas troca sandbox_gustavo por sandbox_lucas (3 lugares).
+olist:
+  target: sandbox_gustavo          # padrão: treino. Oficial só com --target oficial
+  outputs:
+    sandbox_gustavo:
+      type: bigquery
+      method: oauth                # usa o gcloud auth application-default login
+      project: "{{ env_var('GCP_PROJECT_ID', 'olist-marketplace-516400') }}"
+      schema: sandbox_gustavo      # o dbt completa com a camada: sandbox_gustavo_staging
+      location: "{{ env_var('BQ_LOCATION', 'europe-west1') }}"
+      threads: 4
+    oficial:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT_ID', 'olist-marketplace-516400') }}"
+      schema: olist
+      location: "{{ env_var('BQ_LOCATION', 'europe-west1') }}"
+      threads: 4
