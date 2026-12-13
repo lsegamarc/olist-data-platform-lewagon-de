@@ -2,7 +2,7 @@
 SELECT
     products.product_id,
     COALESCE(products.product_category_name, 'sem_categoria') AS category,
-    -- Sem tradução, mantém o nome em português
+    -- Sem tradução: nome em português
     COALESCE(
         translation.product_category_name_english,
         products.product_category_name,

@@ -23,6 +23,14 @@ models:
               arguments:
                 to: ref('dim_geography')
                 field: zip_code_prefix
+      - name: total_orders
+        data_tests: [not_null]
+      - name: seller_tier
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Grande', 'Médio', 'Pequeno', 'Sem pedidos']
   - name: dim_products
     columns:
       - name: product_id

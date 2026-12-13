@@ -1,4 +1,4 @@
--- Falha se a chave composta se repetir (o teste passa quando não volta nenhuma linha)
+-- Chave composta única
 SELECT
     order_id,
     order_item_id,

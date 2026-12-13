@@ -6,6 +6,6 @@ SELECT
     CAST(order_approved_at AS TIMESTAMP) AS approved_at,
     CAST(order_delivered_carrier_date AS TIMESTAMP) AS shipped_at,
     CAST(order_delivered_customer_date AS TIMESTAMP) AS delivered_at,
-    -- A estimativa vem sempre à meia-noite, então só a data importa
+    -- Estimativa sem horário (ADR-018)
     DATE(CAST(order_estimated_delivery_date AS TIMESTAMP)) AS estimated_delivery_date
 FROM {{ source('olist_raw', 'orders') }}
