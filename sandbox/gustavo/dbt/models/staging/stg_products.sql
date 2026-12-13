@@ -1,7 +1,7 @@
 SELECT
     product_id,
     product_category_name,
-    -- "lenght" é um erro de escrita da origem, corrigido aqui
+    -- Corrige "lenght" da origem
     CAST(product_name_lenght AS INT64) AS product_name_length,
     CAST(product_description_lenght AS INT64) AS product_description_length,
     CAST(product_photos_qty AS INT64) AS product_photos_qty,

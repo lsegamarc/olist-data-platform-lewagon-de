@@ -1,4 +1,4 @@
--- Grão: 1 linha por dia, cobrindo todas as datas dos pedidos
+-- Grão: 1 linha por dia (2016 a 2018)
 SELECT
     date_day,
     EXTRACT(YEAR FROM date_day) AS year,

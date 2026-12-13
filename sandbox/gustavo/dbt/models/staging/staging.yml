@@ -31,6 +31,12 @@ models:
         data_tests: [not_null]
       - name: order_id
         data_tests: [not_null]
+      - name: review_score
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
   - name: stg_products
     columns:
       - name: product_id
