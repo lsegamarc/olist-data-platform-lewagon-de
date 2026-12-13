@@ -1,4 +1,4 @@
--- Tem várias linhas por CEP. Não fazer join direto: usar int_geolocation_by_zip
+-- Várias linhas por CEP: usar int_geolocation_by_zip
 SELECT
     geolocation_zip_code_prefix AS zip_code_prefix,
     CAST(geolocation_lat AS FLOAT64) AS latitude,

@@ -1,5 +1,5 @@
 -- Grão: 1 linha por pedido
--- Todos os joins abaixo têm no máximo 1 linha por pedido, por isso não multiplicam registros
+-- Joins com 1 linha por pedido: não multiplicam linhas
 SELECT
     orders.order_id,
     customers.customer_unique_id,
@@ -12,7 +12,7 @@ SELECT
     orders.estimated_delivery_date,
     delivery.delivery_days,
     delivery.estimated_days,
-    delivery.is_late,       -- nulo se o pedido não foi entregue
+    delivery.is_late,  -- nulo se não entregue
     delivery.days_late,
     reviews.review_score,
     COALESCE(items.item_count, 0) AS item_count,

@@ -1,4 +1,4 @@
--- Falha se algum join do fct_orders perder ou multiplicar pedidos
+-- Mesmo total de pedidos que a stg_orders
 WITH totals AS (
     SELECT
         (SELECT COUNT(*) FROM {{ ref('fct_orders') }}) AS fct_total,
