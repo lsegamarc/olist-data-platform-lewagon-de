@@ -14,6 +14,7 @@ SELECT
     delivery.estimated_days,
     delivery.is_late,  -- nulo se não entregue
     delivery.days_late,
+    delivery.late_cause,
     reviews.review_score,
     COALESCE(items.item_count, 0) AS item_count,
     COALESCE(items.items_total, 0) AS items_total,
