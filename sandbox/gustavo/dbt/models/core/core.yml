@@ -81,6 +81,11 @@ models:
               arguments:
                 to: ref('dim_date')
                 field: date_day
+      - name: late_cause
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Seller despachou atrasado', 'Atraso no transporte', 'Sem data de despacho']
   - name: fct_order_items
     columns:
       - name: order_id
