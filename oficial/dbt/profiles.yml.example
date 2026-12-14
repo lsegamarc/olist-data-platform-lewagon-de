@@ -1,0 +1,12 @@
+# Copiar o bloco abaixo para ~/.dbt/profiles.yml, fora do repositório (ADR-020).
+# Grava nos datasets oficiais: olist_staging, olist_intermediate e olist_core.
+olist_oficial:
+  target: oficial
+  outputs:
+    oficial:
+      type: bigquery
+      method: oauth                # usa o gcloud auth application-default login
+      project: "{{ env_var('GCP_PROJECT_ID', 'olist-marketplace-516400') }}"
+      schema: olist                # o dbt completa com a camada: olist_staging
+      location: "{{ env_var('BQ_LOCATION', 'europe-west1') }}"
+      threads: 4
