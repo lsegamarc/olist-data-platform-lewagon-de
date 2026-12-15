@@ -1,0 +1,12 @@
+# Perfil do dbt no container. Sem segredo: a chave fica em ~/.gcp_keys
+olist_oficial:
+  target: oficial
+  outputs:
+    oficial:
+      type: bigquery
+      method: service-account
+      keyfile: "{{ env_var('GOOGLE_APPLICATION_CREDENTIALS') }}"
+      project: "{{ env_var('GCP_PROJECT_ID') }}"
+      schema: olist
+      location: "{{ env_var('BQ_LOCATION') }}"
+      threads: 4

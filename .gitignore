@@ -250,6 +250,10 @@ airflow/logs/
 airflow/plugins/__pycache__/
 airflow.db
 airflow-webserver.pid
+**/airflow/logs/
+**/airflow/database/
+# o profiles.yml do Airflow não tem segredo
+!**/airflow/profiles.yml
 
 # Docker
 docker-compose.override.yml
