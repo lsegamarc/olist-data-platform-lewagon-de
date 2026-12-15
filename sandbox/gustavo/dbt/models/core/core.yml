@@ -2,6 +2,7 @@ version: 2
 
 models:
   - name: dim_customers
+    description: 'Clientes (pessoa), com o endereço do pedido mais recente.'
     columns:
       - name: customer_unique_id
         data_tests: [unique, not_null]
@@ -13,6 +14,7 @@ models:
                 to: ref('dim_geography')
                 field: zip_code_prefix
   - name: dim_sellers
+    description: 'Sellers, com total de pedidos válidos e tier.'
     columns:
       - name: seller_id
         data_tests: [unique, not_null]
@@ -24,26 +26,32 @@ models:
                 to: ref('dim_geography')
                 field: zip_code_prefix
       - name: total_orders
+        description: 'Pedidos válidos do seller.'
         data_tests: [not_null]
       - name: seller_tier
+        description: 'Grande (100+), Médio (10 a 99), Pequeno (1 a 9) ou Sem pedidos.'
         data_tests:
           - not_null
           - accepted_values:
               arguments:
                 values: ['Grande', 'Médio', 'Pequeno', 'Sem pedidos']
   - name: dim_products
+    description: 'Produtos, com categoria em português e inglês.'
     columns:
       - name: product_id
         data_tests: [unique, not_null]
   - name: dim_geography
+    description: 'CEPs com latitude e longitude.'
     columns:
       - name: zip_code_prefix
         data_tests: [unique, not_null]
   - name: dim_date
+    description: 'Calendário de 2016 a 2018.'
     columns:
       - name: date_day
         data_tests: [unique, not_null]
   - name: fct_orders
+    description: 'Pedidos: status, datas, atraso, nota e valores.'
     columns:
       - name: order_id
         data_tests: [unique, not_null]
@@ -81,7 +89,16 @@ models:
               arguments:
                 to: ref('dim_date')
                 field: date_day
+      - name: is_valid_order
+        description: 'Falso para pedidos cancelados ou indisponíveis.'
+      - name: is_late
+        description: 'Entregue depois da data estimada. Nulo se não entregue.'
+      - name: days_late
+        description: 'Dias de atraso; 0 se no prazo.'
+      - name: late_cause
+        description: 'Seller despachou atrasado, atraso no transporte ou sem data de despacho. Nulo se não atrasou.'
   - name: fct_order_items
+    description: 'Itens dos pedidos.'
     columns:
       - name: order_id
         data_tests:
@@ -105,6 +122,7 @@ models:
                 to: ref('dim_sellers')
                 field: seller_id
   - name: fct_payments
+    description: 'Pagamentos dos pedidos.'
     columns:
       - name: order_id
         data_tests:

@@ -2,26 +2,32 @@ version: 2
 
 models:
   - name: int_payments_by_order
+    description: 'Total pago por pedido.'
     columns:
       - name: order_id
         data_tests: [unique, not_null]
   - name: int_items_by_order
+    description: 'Itens, preço e frete somados por pedido.'
     columns:
       - name: order_id
         data_tests: [unique, not_null]
   - name: int_reviews_by_order
+    description: 'Avaliação mais recente de cada pedido.'
     columns:
       - name: order_id
         data_tests: [unique, not_null]
   - name: int_orders_delivery
+    description: 'Prazos, atraso e causa do atraso dos pedidos entregues.'
     columns:
       - name: order_id
         data_tests: [unique, not_null]
   - name: int_geolocation_by_zip
+    description: 'Coordenada média por CEP.'
     columns:
       - name: zip_code_prefix
         data_tests: [unique, not_null]
   - name: int_state_regions
+    description: 'Região do IBGE de cada UF.'
     columns:
       - name: state
         data_tests: [unique, not_null]

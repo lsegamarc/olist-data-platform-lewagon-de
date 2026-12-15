@@ -2,30 +2,45 @@ version: 2
 
 models:
   - name: stg_orders
+    description: 'Pedidos, com datas tipadas.'
     columns:
       - name: order_id
         data_tests: [unique, not_null]
       - name: customer_id
         data_tests: [unique, not_null]
+      - name: order_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['delivered', 'shipped', 'canceled', 'unavailable', 'invoiced', 'processing', 'created', 'approved']
   - name: stg_customers
+    description: 'Clientes; o customer_id muda a cada pedido.'
     columns:
       - name: customer_id
         data_tests: [unique, not_null]
       - name: customer_unique_id
         data_tests: [not_null]
   - name: stg_order_items      # chave composta: ver tests/
+    description: 'Itens dos pedidos, com preço e frete.'
     columns:
       - name: order_id
         data_tests: [not_null]
       - name: order_item_id
         data_tests: [not_null]
   - name: stg_order_payments   # chave composta: ver tests/
+    description: 'Pagamentos dos pedidos.'
     columns:
       - name: order_id
         data_tests: [not_null]
       - name: payment_sequential
         data_tests: [not_null]
+      - name: payment_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['credit_card', 'boleto', 'voucher', 'debit_card', 'not_defined']
   - name: stg_order_reviews    # chave composta: ver tests/
+    description: 'Avaliações dos pedidos.'
     columns:
       - name: review_id
         data_tests: [not_null]
@@ -38,18 +53,22 @@ models:
                 values: [1, 2, 3, 4, 5]
                 quote: false
   - name: stg_products
+    description: 'Produtos e categorias.'
     columns:
       - name: product_id
         data_tests: [unique, not_null]
   - name: stg_sellers
+    description: 'Sellers e localização.'
     columns:
       - name: seller_id
         data_tests: [unique, not_null]
   - name: stg_geolocation
+    description: 'Coordenadas por CEP, com várias linhas por CEP.'
     columns:
       - name: zip_code_prefix
         data_tests: [not_null]
   - name: stg_category_translation
+    description: 'Tradução das categorias para o inglês.'
     columns:
       - name: product_category_name
         data_tests: [unique, not_null]

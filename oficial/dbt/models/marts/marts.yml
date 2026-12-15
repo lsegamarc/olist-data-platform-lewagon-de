@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: mart_logistica
+    description: 'Pedidos entregues por seller: atraso, causa e valor em risco.'
+    columns:
+      - name: purchase_month
+        description: 'Mês da compra.'
+      - name: seller_region
+        description: 'Região do IBGE do seller.'
+      - name: customer_region
+        description: 'Região do IBGE do cliente.'
+      - name: order_value
+        description: 'Preço + frete dos itens do seller no pedido.'
+      - name: value_at_risk
+        description: 'Valor do pedido se atrasou; 0 se no prazo.'
+  - name: mart_satisfacao
+    description: 'Pedidos avaliados por seller: nota, atraso e avaliação negativa.'
+    columns:
+      - name: purchase_month
+        description: 'Mês da compra.'
+      - name: is_negative_review
+        description: 'Nota 1 ou 2.'
+      - name: is_late
+        description: 'Nulo se o pedido não foi entregue.'
+  - name: mart_vendas
+    description: 'Vendas por mês e categoria, só pedidos válidos.'
+    columns:
+      - name: purchase_month
+        description: 'Mês da compra.'
+      - name: total_orders
+        description: 'Pedidos distintos.'
+      - name: revenue
+        description: 'Faturamento: soma do preço.'
+      - name: freight
+        description: 'Soma do frete.'
+  - name: mart_vendas_pagamentos
+    description: 'Valor pago por mês e tipo de pagamento, só pedidos válidos.'
+    columns:
+      - name: purchase_month
+        description: 'Mês da compra.'
+      - name: payment_total
+        description: 'Soma do valor pago.'
