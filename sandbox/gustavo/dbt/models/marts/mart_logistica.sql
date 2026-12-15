@@ -1,5 +1,5 @@
--- Grão: 1 linha por pedido entregue e seller (ADR-025)
--- Valor em risco = preço + frete dos pedidos atrasados (ADR-017)
+-- Grão: 1 linha por pedido entregue e seller
+-- Valor em risco = preço + frete dos pedidos atrasados
 WITH seller_items AS (
     SELECT
         order_id,
@@ -17,7 +17,7 @@ SELECT
     seller_regions.region AS seller_region,
     orders.customer_state,
     customer_regions.region AS customer_region,
-    FORMAT_DATE('%Y-%m', orders.purchase_date) AS year_month,
+    DATE_TRUNC(orders.purchase_date, MONTH) AS purchase_month,
     orders.is_late,
     orders.days_late,
     orders.late_cause,
@@ -32,5 +32,5 @@ LEFT JOIN {{ ref('int_state_regions') }} AS seller_regions
     ON sellers.state = seller_regions.state
 LEFT JOIN {{ ref('int_state_regions') }} AS customer_regions
     ON orders.customer_state = customer_regions.state
--- Só entregues: o atraso é nulo nos demais (ADR-021)
+-- Só entregues: o atraso é nulo nos demais
 WHERE orders.is_late IS NOT NULL

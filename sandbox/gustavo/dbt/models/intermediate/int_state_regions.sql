@@ -1,5 +1,5 @@
 -- Grão: 1 linha por UF de clientes e sellers
--- Região do IBGE (ADR-026)
+-- Região do IBGE
 WITH states AS (
     SELECT state FROM {{ ref('stg_customers') }}
     UNION DISTINCT

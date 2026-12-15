@@ -1,4 +1,4 @@
--- Grão: 1 linha por pedido, avaliação mais recente (ADR-005)
+-- Grão: 1 linha por pedido, avaliação mais recente
 WITH ranked AS (
     SELECT
         order_id,
