@@ -1,5 +1,5 @@
 -- Grão: 1 linha por pedido entregue
--- Prazo do seller: o maior entre os itens do pedido (ADR-022)
+-- Prazo do seller: o maior entre os itens do pedido
 WITH order_limits AS (
     SELECT
         order_id,
@@ -27,10 +27,10 @@ SELECT
     order_id,
     DATE_DIFF(delivery_date, purchase_date, DAY) AS delivery_days,
     DATE_DIFF(estimated_delivery_date, purchase_date, DAY) AS estimated_days,
-    -- Atraso por data (ADR-018)
+    -- Atraso por data
     delivery_date > estimated_delivery_date AS is_late,
     GREATEST(DATE_DIFF(delivery_date, estimated_delivery_date, DAY), 0) AS days_late,
-    -- Causa só para pedidos atrasados (ADR-022)
+    -- Causa só para pedidos atrasados
     CASE
         WHEN delivery_date <= estimated_delivery_date THEN NULL
         WHEN shipped_date IS NULL THEN 'Sem data de despacho'

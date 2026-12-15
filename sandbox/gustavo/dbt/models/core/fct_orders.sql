@@ -6,7 +6,7 @@ SELECT
     customers.zip_code_prefix AS customer_zip_code_prefix,
     customers.state AS customer_state,
     orders.order_status,
-    orders.order_status NOT IN ('canceled', 'unavailable') AS is_valid_order,  -- ADR-006
+    orders.order_status NOT IN ('canceled', 'unavailable') AS is_valid_order,
     DATE(orders.purchased_at) AS purchase_date,
     DATE(orders.delivered_at) AS delivery_date,
     orders.estimated_delivery_date,

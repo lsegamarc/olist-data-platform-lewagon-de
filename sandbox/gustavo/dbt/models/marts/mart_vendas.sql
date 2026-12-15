@@ -1,8 +1,8 @@
 -- Grão: 1 linha por mês da compra e categoria
--- Só pedidos válidos (ADR-006); faturamento = preço (ADR-023)
+-- Só pedidos válidos; faturamento = preço
 WITH items AS (
     SELECT
-        FORMAT_DATE('%Y-%m', orders.purchase_date) AS year_month,
+        DATE_TRUNC(orders.purchase_date, MONTH) AS purchase_month,
         products.category,
         items.order_id,
         items.price,
@@ -16,13 +16,10 @@ WITH items AS (
 )
 
 SELECT
-    year_month,
+    purchase_month,
     category,
     COUNT(DISTINCT order_id) AS total_orders,
-    COUNT(*) AS total_items,
     SUM(price) AS revenue,
-    SUM(freight_value) AS freight,
-    ROUND(SAFE_DIVIDE(SUM(freight_value), SUM(price)), 4) AS freight_ratio,
-    ROUND(SAFE_DIVIDE(SUM(price), COUNT(DISTINCT order_id)), 2) AS avg_ticket
+    SUM(freight_value) AS freight
 FROM items
-GROUP BY year_month, category
+GROUP BY purchase_month, category

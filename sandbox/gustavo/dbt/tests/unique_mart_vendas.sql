@@ -1,8 +1,8 @@
 -- Chave composta única
 SELECT
-    year_month,
+    purchase_month,
     category,
     COUNT(*) AS total
 FROM {{ ref('mart_vendas') }}
-GROUP BY year_month, category
+GROUP BY purchase_month, category
 HAVING COUNT(*) > 1

@@ -3,7 +3,7 @@ version: 2
 sources:
   - name: olist_raw
     description: "9 tabelas da raw, cópia dos CSVs, tudo STRING."
-    # Raw do próprio ambiente (ADR-013)
+    # Raw do próprio ambiente
     schema: "{{ target.schema }}_raw"
     tables:
       - name: orders

@@ -1,5 +1,5 @@
 -- Grão: 1 linha por pessoa (customer_unique_id)
--- Endereço do pedido mais recente (ADR-014)
+-- Endereço do pedido mais recente
 WITH ranked AS (
     SELECT
         customers.customer_unique_id,

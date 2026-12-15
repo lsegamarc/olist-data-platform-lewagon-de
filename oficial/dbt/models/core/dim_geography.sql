@@ -1,4 +1,4 @@
--- Grão: 1 linha por CEP (ADR-019)
+-- Grão: 1 linha por CEP
 -- Inclui CEPs de clientes e sellers sem geolocalização, com coordenadas nulas
 WITH all_zips AS (
     SELECT zip_code_prefix FROM {{ ref('stg_customers') }}

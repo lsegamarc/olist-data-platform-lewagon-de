@@ -1,7 +1,6 @@
 -- Grão: 1 linha por seller
--- Tier por pedidos válidos (ADR-016)
+-- Tier por pedidos válidos
 WITH valid_orders AS (
-    -- ADR-006
     SELECT order_id
     FROM {{ ref('stg_orders') }}
     WHERE order_status NOT IN ('canceled', 'unavailable')

@@ -1,4 +1,4 @@
--- Grão: 1 linha por pedido válido com avaliação e seller (ADR-025)
+-- Grão: 1 linha por pedido válido com avaliação e seller
 WITH order_sellers AS (
     SELECT DISTINCT
         order_id,
@@ -14,9 +14,9 @@ SELECT
     seller_regions.region AS seller_region,
     orders.customer_state,
     customer_regions.region AS customer_region,
-    FORMAT_DATE('%Y-%m', orders.purchase_date) AS year_month,
+    DATE_TRUNC(orders.purchase_date, MONTH) AS purchase_month,
     orders.review_score,
-    orders.review_score <= 2 AS is_negative_review,  -- ADR-027
+    orders.review_score <= 2 AS is_negative_review,
     orders.is_late,  -- nulo se não entregue
     orders.late_cause
 FROM order_sellers
